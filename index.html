@@ -143,8 +143,7 @@ details.fold[open]>summary::after{content:"\2212"}
     <button data-t="men">남자팀</button>
   </div>
   <div class="note">모든 시간은 현지(자카르타, WIB) 기준 · 한국 시간은 +2시간 · 전 경기 생중계</div>
-  <details class="fold" id="dGroup" open><summary><h2><span>12/12 SAT · 12/13 SUN</span>조별리그</h2></summary>
-  <div id="games"></div></details>
+  <div id="games"></div>
 
   <div id="dPlay"><h2><span>12/13 SUN</span>순위 결정전 · 결승</h2>
   <div class="note">조별리그(풀리그) 순위에 따라 오후 경기가 정해져요. 웜업은 경기 45분 전 기준.</div>
@@ -163,9 +162,9 @@ details.fold[open]>summary::after{content:"\2212"}
   <h2><span>DAY BY DAY</span>하루 흐름</h2>
   <div id="days"></div>
 
-  <details class="fold" open><summary><h2><span>ALL MATCHES</span>전체 경기표</h2></summary>
+  <h2><span>ALL MATCHES</span>전체 경기표</h2>
   <div class="note">KOR 대한민국 · INA 인도네시아 · MAS 말레이시아 · THA 태국 · TPE 대만 · PHI 필리핀 · HKG 홍콩 · 가로로 밀어서 보세요</div>
-  <div id="full"></div></details>
+  <div id="full"></div>
 </section>
 
 
@@ -616,10 +615,7 @@ function renderGames(){
   });
   p+='<div class="note">시상식 12/13 20:00~20:30 · 이후 21:00 숙소 복귀</div>';
   $("#playoff").innerHTML=p;
-  if(!window.__po){window.__po=1;
-    /* 일요일 조별리그 종료(12:30 WIB) 이후: 조별리그 접고 순위 결정전 펼침 */
-    var after=new Date()>=new Date("2026-12-13T12:30:00+07:00");
-    $("#dGroup").open=!after;}
+
   var d=team==="all"?'<div class="note"><span class="tag w">여자팀</span> <span class="tag m">남자팀</span> 표시가 없는 줄은 두 팀 공통 일정이에요.</div>':'';
   DAYS.forEach(function(day){
     d+='<div class="mu" style="margin:12px 2px 4px;font-weight:700">'+day.title+'</div><table><tr><th>시간</th><th>일정</th>'+(team==="all"?'<th></th>':'')+'</tr>';
