@@ -731,10 +731,14 @@ function renderNext(){
    (a?'<div class="af"><span data-nt>'+a[1]+'</span> · <span>'+a[2]+'</span></div>':'');
 }
 renderNext();
-/* 토요일(12/12 00:00 WIB)부터 여행 정보 탭을 맨 뒤로 */
+/* 탭 순서: 토·일(12/12 00:00 ~ 12/13 23:59 WIB)은 경기 중심, 월요일부터는 원래 순서 */
 (function(){
-  if(new Date()>=new Date("2026-12-12T00:00:00+07:00")){
-    var box=$("#tabs"),t=box.querySelector('.tab[data-p="trip"]');if(t)box.appendChild(t);
+  var now=new Date(),box=$("#tabs");
+  if(now>=new Date("2026-12-12T00:00:00+07:00")&&now<new Date("2026-12-14T00:00:00+07:00")){
+    ["match","sched","physio","info","roster","contact","trip"].forEach(function(p){
+      var t=box.querySelector('.tab[data-p="'+p+'"]');if(t)box.appendChild(t);
+    });
+    var f=box.querySelector(".tab");if(f)f.click();
   }
 })();
 $("#toContact").addEventListener("click",function(e){e.preventDefault();document.querySelector('.tab[data-p=contact]').click();window.scrollTo(0,0)});
