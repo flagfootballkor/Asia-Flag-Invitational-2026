@@ -146,9 +146,9 @@ details.fold[open]>summary::after{content:"\2212"}
   <details class="fold" id="dGroup" open><summary><h2><span>12/12 SAT · 12/13 SUN</span>조별리그</h2></summary>
   <div id="games"></div></details>
 
-  <details class="fold" id="dPlay"><summary><h2><span>12/13 SUN</span>순위 결정전 · 결승</h2></summary>
+  <div id="dPlay"><h2><span>12/13 SUN</span>순위 결정전 · 결승</h2>
   <div class="note">조별리그(풀리그) 순위에 따라 오후 경기가 정해져요. 웜업은 경기 45분 전 기준.</div>
-  <div id="playoff"></div></details>
+  <div id="playoff"></div></div>
 
 </section>
 
@@ -619,7 +619,7 @@ function renderGames(){
   if(!window.__po){window.__po=1;
     /* 일요일 조별리그 종료(12:30 WIB) 이후: 조별리그 접고 순위 결정전 펼침 */
     var after=new Date()>=new Date("2026-12-13T12:30:00+07:00");
-    $("#dGroup").open=!after;$("#dPlay").open=after;}
+    $("#dGroup").open=!after;}
   var d=team==="all"?'<div class="note"><span class="tag w">여자팀</span> <span class="tag m">남자팀</span> 표시가 없는 줄은 두 팀 공통 일정이에요.</div>':'';
   DAYS.forEach(function(day){
     d+='<div class="mu" style="margin:12px 2px 4px;font-weight:700">'+day.title+'</div><table><tr><th>시간</th><th>일정</th>'+(team==="all"?'<th></th>':'')+'</tr>';
