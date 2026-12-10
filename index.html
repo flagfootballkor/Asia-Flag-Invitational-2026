@@ -20,7 +20,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--navy);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;line-height:1.5}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px 60px}
-header{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:22px 0 26px}
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:calc(22px + env(safe-area-inset-top)) 0 26px}
 header .stripe{position:absolute;left:-60px;right:-60px;bottom:18px;height:34px;background:var(--red);transform:rotate(-4deg);opacity:.95}
 header .stripe2{position:absolute;left:-60px;right:-60px;bottom:10px;height:5px;background:#fff;transform:rotate(-4deg);opacity:.9}
 #langBtn{position:absolute;top:0;right:14px;z-index:5;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:900;font-size:13px;letter-spacing:1px;padding:5px 12px;border-radius:999px;cursor:pointer}
@@ -32,6 +32,7 @@ h1 small{font-size:inherit;letter-spacing:inherit}
 .meta{font-weight:700;font-size:14px;color:#C9D4EA;letter-spacing:.5px;margin-bottom:34px}
 .count{position:relative;z-index:2;display:inline-block;background:#fff;color:var(--navy);border-radius:10px;padding:6px 12px;font-weight:900;font-size:14px;margin-top:2px}
 .count b{color:var(--red)}
+nav::before{content:"";display:block;height:env(safe-area-inset-top);background:var(--navy)}
 nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(10,24,48,.06)}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none;max-width:760px;margin:0 auto}
 .tabs::-webkit-scrollbar{display:none}
@@ -111,7 +112,7 @@ details.fold[open]>summary::after{content:"\2212"}
 .nx .ti{font-size:16px;font-weight:700}
 .nx .af{font-size:12.5px;opacity:.75;margin-top:8px}
 .mdl{position:fixed;inset:0;background:rgba(10,24,48,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.mdl[hidden]{display:none}
+.mdl[hidden],.btn[hidden]{display:none}
 .mdl .box{background:#fff;border-radius:18px 18px 0 0;padding:18px 18px 26px;width:100%;max-width:520px}
 .mdl h3{margin:0 0 10px;font-size:19px}
 .mdl ol{margin:8px 0 12px;padding-left:20px;line-height:1.7}
