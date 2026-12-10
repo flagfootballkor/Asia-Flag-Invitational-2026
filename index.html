@@ -168,7 +168,7 @@ details.fold[open]>summary::after{content:"\2212"}
   <div id="days"></div>
 
   <h2><span>ALL MATCHES</span>전체 경기표</h2>
-  <div class="note">가로로 밀어서 보세요</div>
+  <div class="note">KOR 대한민국 · INA 인도네시아 · MAS 말레이시아 · THA 태국 · TPE 대만 · PHI 필리핀 · HKG 홍콩 · 가로로 밀어서 보세요</div>
   <div id="full"></div>
 </section>
 
@@ -650,8 +650,6 @@ function filterFull(rows){
   });
   return out;
 }
-var CODE_KO={KOR:"한국",INA:"인도네시아",MAS:"말레이시아",THA:"태국",TPE:"대만",PHI:"필리핀",HKG:"홍콩"};
-function codeKo(c){return c.replace(/\b(KOR|INA|MAS|THA|TPE|PHI|HKG)\b/g,function(m){return CODE_KO[m]})}
 function fullTable(rows){
   rows=filterFull(rows);
   var h='<div class="scroll"><table><tr><th>시간</th><th>구분</th><th>Field 1</th><th>Field 2</th><th>Field 3</th><th>휴식</th></tr>';
@@ -662,7 +660,7 @@ function fullTable(rows){
     for(var i=2;i<6;i++){
       var c=r[i]||"";var ko=c.indexOf("KOR")>-1&&!br;
       var bg=ko?(r[1].indexOf("남")===0?"background:#CFE0FF":"background:#FFD9DC"):"";
-      h+='<td style="word-break:keep-all;'+bg+(ko?";font-weight:900":"")+'">'+(LANG==="en"?c:codeKo(c))+'</td>';
+      h+='<td style="'+bg+(ko?";font-weight:900":"")+'">'+c+'</td>';
     }
     h+='</tr>';
   });
