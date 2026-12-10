@@ -663,7 +663,7 @@ function renderFull(){
   '<div class="note">파란 칸 = 한국 남자 · 붉은 칸 = 한국 여자</div>';
 }
 function renderRoster(){
-  var h='<h2><span>LEADER</span>인솔자</h2><div class="card"><dl class="kv"><dt>'+LEADER.role+'</dt><dd>'+(NAME_EN[LEADER.name]||LEADER.name)+'</dd></dl></div>';
+  var h='<h2><span>LEADER</span>인솔자</h2><div class="card"><dl class="kv"><dt>'+LEADER.role+'</dt><dd>'+(LANG==="en"?(NAME_EN[LEADER.name]||LEADER.name)+' <span class="mu" data-nt>'+LEADER.name+'</span>':LEADER.name+(NAME_EN[LEADER.name]?' <span class="mu">'+NAME_EN[LEADER.name]+'</span>':''))+'</dd></dl></div>';
   teams().forEach(function(t){
     var r=ROSTER[t];
     h+='<h2><span>'+r.label.toUpperCase().replace("여자팀","WOMEN").replace("남자팀","MEN")+'</span>'+r.label+' · '+r.players.length+'명</h2><div class="grid2">';
