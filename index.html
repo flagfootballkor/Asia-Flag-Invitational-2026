@@ -56,6 +56,9 @@ h3{font-size:16px;margin:20px 0 8px;font-weight:900}
 .game .tm{text-align:right}
 .game .tm b{font-size:20px;font-weight:900;display:block;line-height:1.1}
 .game .tm span{font-size:12px;color:var(--mute)}
+.game .tm .sc{font-family:Anton,"Noto Sans KR",sans-serif;font-size:24px;font-weight:400;letter-spacing:1px}
+.rs{display:inline-block;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;color:#fff;margin-right:4px;vertical-align:middle}
+.rs.W{background:#1E8E4E}.rs.L{background:#C0392B}.rs.D{background:#7A869A}
 table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 th{background:var(--navy);color:#fff;text-align:left;font-weight:700;padding:8px 10px;font-size:12.5px}
 td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
@@ -563,9 +566,15 @@ function $(s){return document.querySelector(s)}
 var team="all";
 
 function gameCard(t,g){
+  var right;
+  if(g.r){
+    var a=g.r[0],b=g.r[1],k=a>b?"W":a<b?"L":"D",ko=k==="W"?"승":k==="L"?"패":"무",en=k==="W"?"Win":k==="L"?"Loss":"Draw";
+    right='<div class="tm"><b class="sc" data-nt>'+a+' : '+b+'</b><span><span class="rs '+k+'" data-en="'+en+'">'+ko+'</span><span data-nt>'+g.t+'</span></span></div>';
+  }else{
+    right='<div class="tm"><b>'+g.t+'</b><span>한국 '+kst(g.t)+'</span></div>';
+  }
   return '<div class="game '+(t==="women"?"w":"m")+'"><div class="n">'+String(g.n).padStart(2,"0")+'</div>'+
-  '<div><div class="opp">vs '+g.opp+'</div><div class="sub">'+g.d+' · '+g.f+(t==='women'?' · 웜업 '+g.wu:'')+'</div></div>'+
-  '<div class="tm"><b>'+g.t+'</b><span>한국 '+kst(g.t)+'</span></div></div>';
+  '<div><div class="opp">vs '+g.opp+'</div><div class="sub">'+g.d+' · '+g.f+(t==='women'?' · 웜업 '+g.wu:'')+'</div></div>'+right+'</div>';
 }
 function teams(){return team==="all"?["women","men"]:[team]}
 function lab(t){return t==="women"?'<span class="tag w">여자팀</span>':'<span class="tag m">남자팀</span>'}
