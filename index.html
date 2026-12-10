@@ -731,6 +731,12 @@ function renderNext(){
    (a?'<div class="af"><span data-nt>'+a[1]+'</span> · <span>'+a[2]+'</span></div>':'');
 }
 renderNext();
+/* 토요일(12/12 00:00 WIB)부터 여행 정보 탭을 맨 뒤로 */
+(function(){
+  if(new Date()>=new Date("2026-12-12T00:00:00+07:00")){
+    var box=$("#tabs"),t=box.querySelector('.tab[data-p="trip"]');if(t)box.appendChild(t);
+  }
+})();
 $("#toContact").addEventListener("click",function(e){e.preventDefault();document.querySelector('.tab[data-p=contact]').click();window.scrollTo(0,0)});
 
 
