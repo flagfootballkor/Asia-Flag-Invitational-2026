@@ -165,7 +165,7 @@ details.fold[open]>summary::after{content:"\2212"}
   <div id="games"></div>
 
   <div id="dPlay"><h2><span>12/13 SUN</span>순위 결정전 · 결승</h2>
-  <div class="note">조별리그(풀리그) 순위에 따라 오후 경기가 정해져요. 웜업은 여자팀 경기 30분 전, 남자팀 경기 45분 전 기준.</div>
+  <div class="note">조별리그(풀리그) 순위에 따라 오후 경기가 정해져요.</div>
   <div id="playoff"></div></div>
 
 </section>
@@ -638,7 +638,6 @@ function lab(t){return t==="women"?'<span class="tag w">여자팀</span>':'<span
 
 function renderGames(){
   var h="";
-  if(team!=="men")h+='<div class="card" style="border-left:5px solid var(--women)"><span class="tag w">여자팀</span> <b>웜업 안내</b><ul style="margin:8px 0 0;padding-left:18px;line-height:1.7"><li data-en="Warm-up is 1 hour before the first game and 30 minutes before the rest.">웜업은 첫 경기 1시간 전, 이후 경기는 30분 전이에요.</li><li data-en="It is a team warm-up that everyone does together.">팀 웜업이라 다 같이 해요.</li><li data-en="If you need extra warm-up, start earlier on your own.">따로 할 것이 있으면 알아서 더 일찍 해요.</li><li data-en="Breaks between games are short — please be there on time for the warm-up.">경기 사이 쉬는 시간이 길지 않아서 웜업 시간에 꼭 맞춰 와요.</li><li data-en="If you need physio, get it separately and arrive on time.">피지오 관리가 필요한 사람은 따로 받고 시간 맞춰 와요.</li></ul></div>';
   teams().forEach(function(t){
     h+='<h3>'+lab(t)+' 조별리그</h3>';
     GAMES[t].forEach(function(g){h+=gameCard(t,g)});
